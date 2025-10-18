@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>SDGs 性別平權小達人 - 證書</title>
+<style>
+body{font-family:Arial; background:#f0f0f0; display:flex; justify-content:center; align-items:center; min-height:100vh;}
+#certificate-container{background:#fff8dc;width:700px;padding:40px;border:5px solid #8b4513;border-radius:15px;text-align:center;box-shadow:0 0 20px rgba(0,0,0,0.3);}
+#certificate-container h1{font-size:32px;margin-bottom:20px;color:#4b0082;}
+#certificate-container h2{font-size:28px;margin:20px 0;color:#ff4500;}
+#name-display{font-size:24px;font-weight:bold;margin:20px 0;color:#00008b;}
+input[type="text"]{font-size:18px;padding:8px;width:60%; margin-bottom:20px;}
+button{font-size:18px;padding:10px 20px; cursor:pointer; background:#4b0082;color:#fff;border:none;border-radius:5px;}
+button:hover{background:#6a0dad;}
+@media print{input, button{display:none;} body{background:#fff;}}
+</style>
+</head>
+<body>
+
+<div id="certificate-container">
+<h1>SDGs 性別平權小達人</h1>
+<p>恭喜以下學員完成遊戲學習：</p>
+<h2 id="name-display">[請輸入姓名]</h2>
+<input type="text" id="name-input" placeholder="輸入你的姓名"><br>
+<button onclick="updateName()">確定姓名</button>
+<button onclick="downloadCertificate()">下載證書</button>
+</div>
+
+<script>
+const nameInput=document.getElementById('name-input');
+const nameDisplay=document.getElementById('name-display');
+
+function updateName(){
+const name=nameInput.value.trim();
+if(name===""){alert("請輸入姓名！"); return;}
+nameDisplay.textContent=name;
+}
+
+function downloadCertificate(){
+const name=nameInput.value.trim();
+if(name===""){alert("請先輸入姓名！"); return;}
+nameDisplay.textContent=name;
+window.print();
+}
+
+// 自動讀取 URL 參數
+function getQueryParam(param){
+const params=new URLSearchParams(window.location.search);
+return params.get(param)||"";
+}
+
+window.onload=function(){
+const nameFromURL=getQueryParam('name');
+if(nameFromURL){
+nameDisplay.textContent=decodeURIComponent(nameFromURL);
+nameInput.value=decodeURIComponent(nameFromURL);
+}
+};
+</script>
+
+</body>
+</html>
